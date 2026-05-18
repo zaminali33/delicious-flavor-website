@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delicious Flavor — Islamabad</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold:    { DEFAULT:'#C8A84B', light:'#E2C97E', dark:'#956F1E' },
+            crimson: { DEFAULT:'#B83030', dark:'#8B1A1A' },
+            ember:   { DEFAULT:'#CF4E12', light:'#E8662A' },
+            coal:    { DEFAULT:'#070707', mid:'#101010', soft:'#181818' },
+            cream:   { DEFAULT:'#F2E8CC', muted:'#B8A882', dim:'#7A6D54' },
+          },
+          fontFamily: {
+            display: ['Italiana','serif'],
+            serif:   ['Cormorant Garamond','serif'],
+            body:    ['Jost','sans-serif'],
+            arabic:  ['Amiri','serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:#070707;color:#F2E8CC;font-family:'Jost',sans-serif;overflow-x:hidden;}
+
+    body::after{
+      content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    }
+
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:#070707}
+    ::-webkit-scrollbar-thumb{background:#C8A84B;border-radius:4px}
+
+    .hero-bg{
+      min-height:100vh;
+      background:
+        linear-gradient(165deg,rgba(7,7,7,.97) 0%,rgba(20,8,2,.91) 45%,rgba(7,7,7,.80) 100%),
+        url('https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=1800&q=80') center/cover no-repeat fixed;
+    }
+
+    .nav-link{position:relative;transition:color .3s;color:#B8A882;}
+    .nav-link::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:#C8A84B;transition:width .35s ease;}
+    .nav-link:hover{color:#C8A84B;}
+    .nav-link:hover::after{width:100%;}
+
+    .orna{display:flex;align-items:center;gap:14px;justify-content:center;}
+    .orna span{height:1px;background:linear-gradient(90deg,transparent,rgba(200,168,75,.5),transparent);flex:1;max-width:110px;}
+    .orna i{color:#C8A84B;font-style:normal;font-size:1rem;}
+
+    .badge{
+      display:inline-block;padding:3px 18px;
+      border:1px solid rgba(200,168,75,.32);border-radius:999px;
+      font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;
+      color:#C8A84B;background:rgba(200,168,75,.06);margin-bottom:14px;
+      font-family:'Jost',sans-serif;
+    }
+
+    .mcard{
+      background:linear-gradient(145deg,#111111,#0a0a0a);
+      border:1px solid rgba(200,168,75,.10);border-radius:22px;padding:28px;
+      transition:transform .35s,border-color .35s,box-shadow .35s;
+      position:relative;overflow:hidden;
+    }
+    .mcard::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,168,75,.05),transparent 60%);opacity:0;transition:opacity .35s;}
+    .mcard:hover{transform:translateY(-8px);border-color:rgba(200,168,75,.42);box-shadow:0 28px 60px rgba(200,168,75,.10);}
+    .mcard:hover::before{opacity:1;}
+
+    .tab-btn{
+      font-family:'Jost',sans-serif;font-size:.78rem;font-weight:500;
+      color:#7a6a50;padding:8px 20px;border-bottom:2px solid transparent;
+      transition:all .3s;letter-spacing:.05em;white-space:nowrap;cursor:pointer;
+    }
+    .tab-btn.active{color:#C8A84B;border-bottom-color:#C8A84B;}
+    .tab-btn:hover{color:#C8A84B;}
+    .tab-content{display:none;}
+    .tab-content.active{display:grid;}
+
+    .price{
+      background:linear-gradient(135deg,#C8A84B,#956F1E);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      background-clip:text;
+      font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.3rem;
+    }
+
+    .tcard{
+      background:linear-gradient(150deg,#130f06,#0b0906);
+      border:1px solid rgba(200,168,75,.14);border-radius:22px;padding:28px;
+      transition:transform .3s,box-shadow .3s;
+    }
+    .tcard:hover{transform:translateY(-5px);box-shadow:0 18px 44px rgba(200,168,75,.10);}
+
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s ease;}
+    .reveal.visible{opacity:1;transform:none;}
+
+    #mob-nav{max-height:0;opacity:0;overflow:hidden;transition:max-height .4s ease,opacity .4s ease;}
+    #mob-nav.open{max-height:380px;opacity:1;}
+
+    .ccard{
+      background:rgba(255,255,255,.025);border:1px solid rgba(200,168,75,.13);
+      border-radius:18px;padding:22px 26px;transition:border-color .3s;
+    }
+    .ccard:hover{border-color:rgba(200,168,75,.36);}
+
+    .stars{color:#C8A84B;letter-spacing:2px;}
+
+    @keyframes fadeUp{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:translateY(0)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes shimmer{0%,100%{opacity:1}50%{opacity:.4}}
+    @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+    @keyframes pulse2{0%,100%{box-shadow:0 0 0 0 rgba(200,168,75,.35)}50%{box-shadow:0 0 0 12px rgba(200,168,75,0)}}
+
+    .anim-fadeup{animation:fadeUp .9s ease forwards;}
+    .anim-float{animation:float 5s ease-in-out infinite;}
+    .anim-shimmer{animation:shimmer 2.5s ease-in-out infinite;}
+    .anim-spin{animation:spin 22s linear infinite;}
+    .anim-pulse{animation:pulse2 2.5s ease-in-out infinite;}
+
+    footer{background:#040404;border-top:1px solid rgba(200,168,75,.13);}
+  </style>
+</head>
+<body>
+
+<!-- ════════ NAVBAR ════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 py-5 transition-all duration-500" style="background:transparent;">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+    <a href="#home" class="group flex items-center gap-3">
+      <div class="relative w-11 h-11 flex items-center justify-center">
+        <div class="absolute w-11 h-11 rounded-full border border-dashed border-gold/30 anim-spin"></div>
+        <span class="font-arabic text-gold text-lg relative z-10 font-bold">DF</span>
+      </div>
+      <div class="leading-none">
+        <div class="font-display text-cream text-xl tracking-wide group-hover:text-gold transition-colors duration-300">Delicious Flavor</div>
+        <div class="font-body text-cream-dim text-xs tracking-[.2em] uppercase">Islamabad</div>
+      </div>
+    </a>
+
+    <ul class="hidden md:flex items-center gap-8 text-sm">
+      <li><a href="#home"         class="nav-link">Home</a></li>
+      <li><a href="#menu"         class="nav-link">Menu</a></li>
+      <li><a href="#about"        class="nav-link">About</a></li>
+      <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+      <li><a href="#contact"      class="nav-link">Contact</a></li>
+      <li>
+        <a href="#menu" class="ml-2 border border-gold text-gold font-body text-sm px-6 py-2 rounded-full hover:bg-gold hover:text-coal-DEFAULT transition-all duration-300" style="color:#C8A84B;border-color:#C8A84B;">
+          View Menu
+        </a>
+      </li>
+    </ul>
+
+    <button id="ham" class="md:hidden focus:outline-none" style="color:#C8A84B;" aria-label="Menu">
+      <svg id="ic-open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+      <svg id="ic-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <div id="mob-nav" style="background:#101010;border-top:1px solid rgba(200,168,75,.1);" class="md:hidden px-6">
+    <ul class="py-5 flex flex-col gap-5 text-sm font-body" style="color:#B8A882;">
+      <li><a href="#home"         class="nav-link block" onclick="closeNav()">Home</a></li>
+      <li><a href="#menu"         class="nav-link block" onclick="closeNav()">Menu</a></li>
+      <li><a href="#about"        class="nav-link block" onclick="closeNav()">About</a></li>
+      <li><a href="#testimonials" class="nav-link block" onclick="closeNav()">Reviews</a></li>
+      <li><a href="#contact"      class="nav-link block" onclick="closeNav()">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ════════ HERO ════════ -->
+<section id="home" class="hero-bg flex items-center justify-center relative overflow-hidden">
+  <div class="absolute top-24 left-6 w-14 h-14 pointer-events-none" style="border-left:1px solid rgba(200,168,75,.25);border-top:1px solid rgba(200,168,75,.25);border-radius:4px 0 0 0;"></div>
+  <div class="absolute top-24 right-6 w-14 h-14 pointer-events-none" style="border-right:1px solid rgba(200,168,75,.25);border-top:1px solid rgba(200,168,75,.25);border-radius:0 4px 0 0;"></div>
+  <div class="absolute bottom-16 left-6 w-14 h-14 pointer-events-none" style="border-left:1px solid rgba(200,168,75,.25);border-bottom:1px solid rgba(200,168,75,.25);border-radius:0 0 0 4px;"></div>
+  <div class="absolute bottom-16 right-6 w-14 h-14 pointer-events-none" style="border-right:1px solid rgba(200,168,75,.25);border-bottom:1px solid rgba(200,168,75,.25);border-radius:0 0 4px 0;"></div>
+
+  <!-- glow -->
+  <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full pointer-events-none" style="background:radial-gradient(ellipse,rgba(184,48,48,.13) 0%,rgba(200,168,75,.06) 50%,transparent 70%);filter:blur(60px);"></div>
+
+  <div class="relative text-center px-6 max-w-4xl mx-auto anim-fadeup">
+    <div class="font-arabic mb-5" style="color:rgba(200,168,75,.6);font-size:1.8rem;text-shadow:0 0 30px rgba(200,168,75,.3);">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيْم</div>
+
+    <div class="badge">Est. Islamabad · Since 2014</div>
+
+    <h1 class="font-display leading-none mb-1" style="font-size:clamp(3.2rem,9vw,7.5rem);color:#F2E8CC;">Delicious</h1>
+    <h1 class="font-display leading-none mb-6" style="font-size:clamp(3.2rem,9vw,7.5rem);background:linear-gradient(135deg,#C8A84B 0%,#E2C97E 40%,#CF4E12 80%,#C8A84B 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Flavor</h1>
+
+    <div class="orna mb-6 max-w-xs mx-auto"><span></span><i>✦</i><span></span></div>
+
+    <p class="font-serif italic mb-3" style="color:#B8A882;font-size:1.3rem;">"A Taste You'll <span style="color:#C8A84B;font-style:normal;font-weight:600;">Never</span> Forget"</p>
+    <p class="font-body text-sm tracking-widest uppercase mb-10" style="color:#7A6D54;">Pakistani · Chinese · Breakfast · Nihari · Biryani · Pizza</p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#menu" class="font-body font-semibold px-10 py-4 rounded-full text-sm tracking-wide transition-all duration-300 hover:-translate-y-1" style="background:#C8A84B;color:#070707;" onmouseover="this.style.background='#E2C97E'" onmouseout="this.style.background='#C8A84B'">Explore Our Menu</a>
+      <a href="#about" class="font-body text-sm px-10 py-4 rounded-full transition-all duration-300 hover:-translate-y-1" style="border:1px solid rgba(200,168,75,.5);color:#C8A84B;" onmouseover="this.style.background='#C8A84B';this.style.color='#070707'" onmouseout="this.style.background='transparent';this.style.color='#C8A84B'">Our Story</a>
+    </div>
+
+    <div class="flex justify-center gap-10 mt-14 pt-10" style="border-top:1px solid rgba(200,168,75,.12);">
+      <div class="text-center">
+        <div class="font-serif font-bold text-3xl" style="color:#C8A84B;">10+</div>
+        <div class="font-body text-xs uppercase tracking-widest mt-1" style="color:#7A6D54;">Years Serving</div>
+      </div>
+      <div style="width:1px;background:rgba(200,168,75,.18);"></div>
+      <div class="text-center">
+        <div class="font-serif font-bold text-3xl" style="color:#C8A84B;">50+</div>
+        <div class="font-body text-xs uppercase tracking-widest mt-1" style="color:#7A6D54;">Dishes</div>
+      </div>
+      <div style="width:1px;background:rgba(200,168,75,.18);"></div>
+      <div class="text-center">
+        <div class="font-serif font-bold text-3xl" style="color:#C8A84B;">1000+</div>
+        <div class="font-body text-xs uppercase tracking-widest mt-1" style="color:#7A6D54;">Happy Guests</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 anim-shimmer" style="color:rgba(200,168,75,.4);">
+    <span class="font-body text-xs tracking-widest uppercase">Scroll</span>
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+</section>
+
+<!-- ════════ TICKER ════════ -->
+<div style="background:linear-gradient(90deg,#8B1A1A,#B83030,#CF4E12,#B83030,#8B1A1A);" class="py-3 overflow-hidden">
+  <div class="flex items-center justify-center gap-6 text-white text-xs font-body font-medium tracking-wide flex-wrap px-4 text-center whitespace-nowrap">
+    <span>🔥 Fresh Nihari Every Morning from 6AM</span>
+    <span class="opacity-30 hidden sm:inline">|</span>
+    <span>🍚 Special Friday Biryani</span>
+    <span class="opacity-30 hidden sm:inline">|</span>
+    <span>🍕 Pizza Available All Day</span>
+    <span class="opacity-30 hidden sm:inline">|</span>
+    <span>✨ 100% Halal · Fresh Daily</span>
+  </div>
+</div>
+
+<!-- ════════ MENU ════════ -->
+<section id="menu" class="py-24 px-6" style="background:#070707;">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <div class="badge">Our Menu</div>
+      <h2 class="font-display text-5xl md:text-6xl mb-4" style="color:#F2E8CC;">Crafted with <span style="color:#C8A84B;">Love</span></h2>
+      <div class="orna max-w-xs mx-auto mt-4 mb-6"><span></span><i>✦</i><span></span></div>
+      <p class="font-body max-w-lg mx-auto text-sm leading-relaxed" style="color:#7A6D54;">From sizzling breakfasts to midnight cravings — made fresh every single day.</p>
+    </div>
+
+    <div class="flex overflow-x-auto gap-1 justify-start md:justify-center mb-10 pb-1 reveal" style="scrollbar-width:none;">
+      <button class="tab-btn active" data-tab="breakfast">🍳 Breakfast</button>
+      <button class="tab-btn" data-tab="pakistani">🍛 Pakistani</button>
+      <button class="tab-btn" data-tab="chinese">🥢 Chinese</button>
+      <button class="tab-btn" data-tab="biryani">🍚 Biryani</button>
+      <button class="tab-btn" data-tab="pizza">🍕 Pizza</button>
+      <button class="tab-btn" data-tab="nihari">🥘 Nihari</button>
+    </div>
+
+    <!-- Breakfast -->
+    <div id="tab-breakfast" class="tab-content active grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="mcard reveal"><div class="text-3xl mb-4">🍳</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Anday Wala Paratha</h3><span class="price">Rs. 120</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Crispy layered paratha with egg, green chutney & pickle.</p><div class="mt-5 pt-4 flex gap-2" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(200,168,75,.1);color:#C8A84B;">Popular</span><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(255,255,255,.05);color:#7A6D54;">All Day</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🥚</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Anda Bun Kabab</h3><span class="price">Rs. 180</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Juicy seekh kabab in a soft bun topped with fried egg & sauces.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(184,48,48,.2);color:#f87171;">Bestseller</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">☕</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Chai + 2 Parathas</h3><span class="price">Rs. 150</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Desi dhaba chai brewed to perfection with two buttery parathas.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(200,168,75,.1);color:#C8A84B;">Combo</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🫕</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Halwa Puri</h3><span class="price">Rs. 200</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Semolina halwa, puffed puri & chana masala. Sunday special.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(200,168,75,.1);color:#C8A84B;">Weekend</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🥛</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Lassi (Sweet/Salty)</h3><span class="price">Rs. 100</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Creamy fresh lassi made daily, chilled and refreshing.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(255,255,255,.05);color:#7A6D54;">Drink</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🍞</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">French Toast</h3><span class="price">Rs. 160</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Thick-cut French toast with honey, banana & fresh cream.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(200,168,75,.1);color:#C8A84B;">Sweet</span></div></div>
+    </div>
+
+    <!-- Pakistani -->
+    <div id="tab-pakistani" class="tab-content grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="mcard reveal"><div class="text-3xl mb-4">🍖</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Karahi Gosht</h3><span class="price">Rs. 850</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Classic wok-fired mutton karahi with tomatoes, green chilies & ginger.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(184,48,48,.2);color:#f87171;">Bestseller</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🍗</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Chicken Karahi</h3><span class="price">Rs. 650</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Tender farm-fresh chicken cooked in desi masala on high flame.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(200,168,75,.1);color:#C8A84B;">Popular</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🥩</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Seekh Kabab Platter</h3><span class="price">Rs. 500</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">6 charcoal-grilled minced beef seekh kabab with raita & naan.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(200,168,75,.1);color:#C8A84B;">Grilled</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🍛</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Daal Makhani</h3><span class="price">Rs. 350</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Slow-cooked black lentils in butter and cream, served with naan.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(255,255,255,.05);color:#7A6D54;">Vegetarian</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🥙</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Chicken Tikka</h3><span class="price">Rs. 600</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Marinated bone-in chicken tikka grilled in our clay tandoor.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(184,48,48,.2);color:#f87171;">Tandoor</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🍲</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Paya Soup</h3><span class="price">Rs. 280</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Traditional trotters slow-cooked overnight in rich aromatic broth.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(200,168,75,.1);color:#C8A84B;">Morning Special</span></div></div>
+    </div>
+
+    <!-- Chinese -->
+    <div id="tab-chinese" class="tab-content grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="mcard reveal"><div class="text-3xl mb-4">🍜</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Chicken Chow Mein</h3><span class="price">Rs. 380</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Wok-tossed noodles with chicken, veggies & signature soy sauce blend.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(184,48,48,.2);color:#f87171;">Bestseller</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🍛</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Chicken Fried Rice</h3><span class="price">Rs. 350</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Fragrant fried rice with egg, chicken strips and seasonal vegetables.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(200,168,75,.1);color:#C8A84B;">Popular</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🥡</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Manchurian Chicken</h3><span class="price">Rs. 420</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Crispy chicken in spicy Manchurian sauce — desi-Chinese fusion at its best.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(184,48,48,.2);color:#f87171;">Spicy 🌶️</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🥣</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Hot & Sour Soup</h3><span class="price">Rs. 200</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Tangy, spicy broth with tofu, mushrooms and egg ribbons.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(255,255,255,.05);color:#7A6D54;">Soup</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🥟</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Steam Momos (8 pcs)</h3><span class="price">Rs. 300</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Delicate steamed dumplings filled with spiced chicken & herbs.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(200,168,75,.1);color:#C8A84B;">Snack</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🦐</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Chilli Garlic Shrimp</h3><span class="price">Rs. 550</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Tiger prawns in fiery chilli-garlic sauce over steamed rice.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(200,168,75,.1);color:#C8A84B;">Premium</span></div></div>
+    </div>
+
+    <!-- Biryani -->
+    <div id="tab-biryani" class="tab-content grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="mcard reveal"><div class="text-3xl mb-4">🍚</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Chicken Biryani</h3><span class="price">Rs. 700</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Dum-cooked basmati with bone-in chicken, saffron & fried onion.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(184,48,48,.2);color:#f87171;">Bestseller</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🍖</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Mutton Biryani</h3><span class="price">Rs. 1000</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Rich & aromatic mutton dum biryani slow-cooked with whole spices.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(200,168,75,.1);color:#C8A84B;">Premium</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🫙</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">White Zeera Rice</h3><span class="price">Rs. 200</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Fluffy basmati with cumin, butter and fresh coriander.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(255,255,255,.05);color:#7A6D54;">Side</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🍛</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Kofta Biryani</h3><span class="price">Rs. 750</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Soft meatballs in spiced tomato gravy layered with saffron basmati.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(200,168,75,.1);color:#C8A84B;">Special</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🥗</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Raita Boondi</h3><span class="price">Rs. 80</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Cool yogurt with crispy boondi, mint and roasted cumin.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(255,255,255,.05);color:#7A6D54;">Side</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🎉</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Biryani Party Tray</h3><span class="price">Rs. 3500</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Feeds 8–10 people. Pre-order 1 day in advance.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(184,48,48,.2);color:#f87171;">Pre-Order</span></div></div>
+    </div>
+
+    <!-- Pizza -->
+    <div id="tab-pizza" class="tab-content grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="mcard reveal"><div class="text-3xl mb-4">🍕</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">BBQ Chicken 9"</h3><span class="price">Rs. 750</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Smoky BBQ sauce, grilled chicken, red onion & mozzarella.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(184,48,48,.2);color:#f87171;">Bestseller</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🌶️</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Peri Peri Pizza 9"</h3><span class="price">Rs. 800</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Fiery peri peri sauce, spiced chicken, jalapeños & mozzarella.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(184,48,48,.2);color:#f87171;">Spicy 🌶️🌶️</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🍕</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Margherita 9"</h3><span class="price">Rs. 600</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Tomato sauce, fresh basil & premium mozzarella. Classic.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(255,255,255,.05);color:#7A6D54;">Vegetarian</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🥩</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Beef Supremo 12"</h3><span class="price">Rs. 1200</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Beef keema, bell peppers, mushrooms & double cheese.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(200,168,75,.1);color:#C8A84B;">Large</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🍕</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Desi Tikka Pizza 12"</h3><span class="price">Rs. 1100</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Tikka masala base, tandoori chicken & desi toppings.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(184,48,48,.2);color:#f87171;">Signature ✨</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🧄</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Garlic Bread (6 pcs)</h3><span class="price">Rs. 250</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Toasted baguette with garlic butter, herbs & mozzarella dip.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(255,255,255,.05);color:#7A6D54;">Side</span></div></div>
+    </div>
+
+    <!-- Nihari -->
+    <div id="tab-nihari" class="tab-content grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="mcard reveal"><div class="text-3xl mb-4">🥘</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Special Nihari</h3><span class="price">Rs. 450</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Legendary slow-cooked beef nihari with bone marrow, fried onion & naan.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(184,48,48,.2);color:#f87171;">Since Day 1</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🦴</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Nalli Nihari</h3><span class="price">Rs. 600</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Premium shank with rich marrow — the ultimate morning indulgence.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(200,168,75,.1);color:#C8A84B;">Premium</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🍗</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Chicken Nihari</h3><span class="price">Rs. 380</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Tender chicken in aromatic nihari gravy. A lighter take.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(200,168,75,.1);color:#C8A84B;">Popular</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🫕</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Nihari Party Tray</h3><span class="price">Rs. 3000</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Serves 6–8. Includes naan. Pre-order 12 hours in advance.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(184,48,48,.2);color:#f87171;">Pre-Order</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🌿</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Nihari Garnish Add-on</h3><span class="price">Rs. 60</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Extra ginger, green chilli, lemon & fresh coriander.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(255,255,255,.05);color:#7A6D54;">Add-on</span></div></div>
+      <div class="mcard reveal"><div class="text-3xl mb-4">🍞</div><div class="flex justify-between items-start mb-2"><h3 class="font-serif font-semibold text-xl" style="color:#F2E8CC;">Tandoori Naan</h3><span class="price">Rs. 60</span></div><p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Fresh, pillowy naan pulled straight from our clay tandoor.</p><div class="mt-5 pt-4" style="border-top:1px solid rgba(200,168,75,.1);"><span class="text-xs px-3 py-1 rounded-full font-body" style="background:rgba(255,255,255,.05);color:#7A6D54;">Bread</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ SPECIAL DEAL ════════ -->
+<section class="py-20 px-6 relative overflow-hidden" style="background:linear-gradient(135deg,#100500,#070707 50%,#0d0800);">
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full pointer-events-none" style="background:radial-gradient(ellipse,rgba(184,48,48,.12),rgba(200,168,75,.06),transparent 70%);filter:blur(70px);"></div>
+  <div class="max-w-3xl mx-auto text-center relative reveal">
+    <div class="text-5xl mb-5">🔥</div>
+    <div class="badge">Tonight's Special</div>
+    <h2 class="font-display text-5xl md:text-6xl mb-4" style="color:#F2E8CC;">Chef's <span style="color:#C8A84B;">Signature Deal</span></h2>
+    <p class="font-body text-sm leading-relaxed max-w-xl mx-auto mb-10" style="color:#7A6D54;">Mutton Nihari + Nalli + 4 Naan + Raita — the ultimate desi feast. Available every evening after 7PM.</p>
+    <div class="inline-flex flex-wrap items-center justify-center gap-6 rounded-2xl px-8 py-6 mb-8" style="background:rgba(255,255,255,.04);border:1px solid rgba(200,168,75,.18);">
+      <div class="text-center">
+        <div class="font-body text-xs uppercase tracking-widest mb-1" style="color:#7A6D54;">Was</div>
+        <div class="font-serif text-2xl line-through" style="color:#7A6D54;">Rs. 1,400</div>
+      </div>
+      <div style="width:1px;height:48px;background:rgba(200,168,75,.25);"></div>
+      <div class="text-center">
+        <div class="font-body text-xs uppercase tracking-widest mb-1" style="color:#C8A84B;">Tonight Only</div>
+        <div class="price" style="font-size:2.5rem;">Rs. 1,100</div>
+      </div>
+      <div style="width:1px;height:48px;background:rgba(200,168,75,.25);"></div>
+      <div class="text-center">
+        <div class="font-body text-xs uppercase tracking-widest mb-1" style="color:#7A6D54;">You Save</div>
+        <div class="font-serif text-2xl font-bold" style="color:#4ade80;">Rs. 300</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ ABOUT ════════ -->
+<section id="about" class="py-24 px-6" style="background:#070707;">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div class="reveal">
+        <div class="badge">Our Story</div>
+        <h2 class="font-display leading-tight mb-1" style="font-size:clamp(2.5rem,5vw,3.8rem);color:#F2E8CC;">More Than a Meal</h2>
+        <h2 class="font-display leading-tight mb-6" style="font-size:clamp(2.5rem,5vw,3.8rem);color:#C8A84B;">A Family Tradition</h2>
+        <div style="width:60px;height:2px;background:linear-gradient(90deg,#C8A84B,transparent);margin-bottom:28px;"></div>
+        <p class="font-body text-sm leading-relaxed mb-5" style="color:#7A6D54;">Delicious Flavor was born from a simple belief — every great meal should begin with a blessing. What started as a humble breakfast spot in Islamabad grew into a beloved institution for families, students and food lovers across the twin cities.</p>
+        <p class="font-body text-sm leading-relaxed mb-10" style="color:#7A6D54;">We blend authentic Pakistani home-cooking with bold Chinese street food — all under one roof. Our Nihari is slow-cooked every night. Our Biryani uses premium aged basmati. Our pizzas carry a desi twist you won't find anywhere else.</p>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="ccard"><div class="text-2xl mb-2">🌿</div><div class="font-serif font-semibold mb-1" style="color:#F2E8CC;">Fresh Daily</div><div class="font-body text-xs" style="color:#7A6D54;">No frozen ingredients. Ever.</div></div>
+          <div class="ccard"><div class="text-2xl mb-2">🕌</div><div class="font-serif font-semibold mb-1" style="color:#F2E8CC;">100% Halal</div><div class="font-body text-xs" style="color:#7A6D54;">Certified & trusted for 10+ years.</div></div>
+          <div class="ccard"><div class="text-2xl mb-2">👨‍🍳</div><div class="font-serif font-semibold mb-1" style="color:#F2E8CC;">Master Chefs</div><div class="font-body text-xs" style="color:#7A6D54;">Recipes passed through generations.</div></div>
+          <div class="ccard"><div class="text-2xl mb-2">🏠</div><div class="font-serif font-semibold mb-1" style="color:#F2E8CC;">Family Owned</div><div class="font-body text-xs" style="color:#7A6D54;">Serving with love, not just profit.</div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="relative">
+          <div class="absolute pointer-events-none" style="top:-14px;left:-14px;right:14px;bottom:14px;border:1px solid rgba(200,168,75,.2);border-radius:18px;"></div>
+          <img src="https://images.unsplash.com/photo-1567337710282-00832b415979?w=700&q=80" alt="Restaurant" class="w-full h-80 object-cover relative z-10" style="border-radius:16px;" loading="lazy"/>
+          <div class="absolute z-20 w-20 h-20 rounded-full flex items-center justify-center text-center anim-float" style="top:-18px;right:-18px;background:linear-gradient(135deg,#C8A84B,#956F1E);box-shadow:0 0 30px rgba(200,168,75,.4);">
+            <div><div class="font-serif font-black text-lg leading-none" style="color:#070707;">10+</div><div class="font-body text-xs leading-tight" style="color:rgba(7,7,7,.7);">Years<br/>Trust</div></div>
+          </div>
+          <div class="absolute z-20 flex items-center gap-3 rounded-xl p-4 shadow-2xl" style="bottom:-22px;left:-22px;background:#181818;border:1px solid rgba(200,168,75,.22);">
+            <div class="w-11 h-11 rounded-full flex items-center justify-center text-xl" style="background:rgba(200,168,75,.14);">🍚</div>
+            <div><div class="font-serif font-semibold text-sm" style="color:#F2E8CC;">Friday Biryani</div><div class="font-body text-xs" style="color:#C8A84B;">Every Friday 12PM–5PM</div></div>
+          </div>
+        </div>
+        <div class="mt-10 overflow-hidden" style="border-radius:16px;border:1px solid rgba(200,168,75,.12);">
+          <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=700&q=80" alt="Food" class="w-full h-44 object-cover" loading="lazy"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ TESTIMONIALS ════════ -->
+<section id="testimonials" class="py-24 px-6" style="background:#0a0a0a;">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <div class="badge">Reviews</div>
+      <h2 class="font-display text-5xl md:text-6xl mb-4" style="color:#F2E8CC;">What Our Guests <span style="color:#C8A84B;">Say</span></h2>
+      <div class="orna max-w-xs mx-auto mt-4"><span></span><i>✦</i><span></span></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="tcard reveal"><div class="stars mb-4 text-lg">★★★★★</div><p class="font-serif italic leading-relaxed mb-6 text-lg" style="color:#B8A882;">"The nihari here is unlike anything I've had in Islamabad. That warm, bone-deep comfort food that takes you right back home. We come every Friday!"</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full flex items-center justify-center font-serif font-bold text-sm" style="background:linear-gradient(135deg,#C8A84B,#E2C97E);color:#070707;">AM</div><div><div class="font-serif font-semibold text-sm" style="color:#F2E8CC;">Ahmed Mirza</div><div class="font-body text-xs" style="color:#7A6D54;">G-10, Islamabad</div></div></div></div>
+      <div class="tcard reveal"><div class="stars mb-4 text-lg">★★★★★</div><p class="font-serif italic leading-relaxed mb-6 text-lg" style="color:#B8A882;">"Best karahi in the area, hands down. Smoke hits you before you sit down. The Desi Tikka Pizza is genius — highly recommend!"</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full flex items-center justify-center font-serif font-bold text-sm" style="background:linear-gradient(135deg,#B83030,#CF4E12);color:white;">SK</div><div><div class="font-serif font-semibold text-sm" style="color:#F2E8CC;">Sara Khalid</div><div class="font-body text-xs" style="color:#7A6D54;">F-11, Islamabad</div></div></div></div>
+      <div class="tcard reveal"><div class="stars mb-4 text-lg">★★★★★</div><p class="font-serif italic leading-relaxed mb-6 text-lg" style="color:#B8A882;">"We order biryani trays for our office every Friday. Always hot, on time, perfect. Mutton biryani is now a weekly tradition!"</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full flex items-center justify-center font-serif font-bold text-sm" style="background:linear-gradient(135deg,#C8A84B,#956F1E);color:#070707;">UB</div><div><div class="font-serif font-semibold text-sm" style="color:#F2E8CC;">Usman Butt</div><div class="font-body text-xs" style="color:#7A6D54;">Blue Area Office</div></div></div></div>
+      <div class="tcard reveal"><div class="stars mb-4 text-lg">★★★★☆</div><p class="font-serif italic leading-relaxed mb-6 text-lg" style="color:#B8A882;">"Halwa puri on Sunday mornings is a must. Friendly staff, clean place, perfect chai. Very affordable for the quality you get!"</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full flex items-center justify-center font-serif font-bold text-sm" style="background:linear-gradient(135deg,#2d7a4f,#1a5c35);color:white;">FQ</div><div><div class="font-serif font-semibold text-sm" style="color:#F2E8CC;">Fatima Qureshi</div><div class="font-body text-xs" style="color:#7A6D54;">G-11, Islamabad</div></div></div></div>
+      <div class="tcard reveal"><div class="stars mb-4 text-lg">★★★★★</div><p class="font-serif italic leading-relaxed mb-6 text-lg" style="color:#B8A882;">"Chow mein and manchurian are surprisingly authentic. Best Chinese in Islamabad consistently. Fast delivery too!"</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full flex items-center justify-center font-serif font-bold text-sm" style="background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;">ZA</div><div><div class="font-serif font-semibold text-sm" style="color:#F2E8CC;">Zain Ahmed</div><div class="font-body text-xs" style="color:#7A6D54;">I-8, Islamabad</div></div></div></div>
+      <div class="tcard reveal"><div class="stars mb-4 text-lg">★★★★★</div><p class="font-serif italic leading-relaxed mb-6 text-lg" style="color:#B8A882;">"Coming here since they opened. Owners remember our preferences. Real family restaurant with soul — rare to find these days."</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full flex items-center justify-center font-serif font-bold text-sm" style="background:linear-gradient(135deg,#db2777,#be123c);color:white;">NR</div><div><div class="font-serif font-semibold text-sm" style="color:#F2E8CC;">Nadia Raza</div><div class="font-body text-xs" style="color:#7A6D54;">G-9, Islamabad</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ CONTACT ════════ -->
+<section id="contact" class="py-24 px-6" style="background:#070707;">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <div class="badge">Get In Touch</div>
+      <h2 class="font-display text-5xl md:text-6xl mb-4" style="color:#F2E8CC;">Visit <span style="color:#C8A84B;">Delicious Flavor</span></h2>
+      <div class="orna max-w-xs mx-auto mt-4 mb-4"><span></span><i>✦</i><span></span></div>
+      <p class="font-body text-sm" style="color:#7A6D54;">We're open 7 days a week. Walk in anytime — you're always welcome.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 reveal">
+      <div class="ccard text-center">
+        <div class="w-14 h-14 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl" style="background:rgba(200,168,75,.1);border:1px solid rgba(200,168,75,.2);">📍</div>
+        <h3 class="font-serif font-semibold text-lg mb-2" style="color:#F2E8CC;">Location</h3>
+        <p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">Main Market, G-10/1<br/>Near Metro Bus Stop<br/>Islamabad, Pakistan</p>
+      </div>
+      <div class="ccard text-center">
+        <div class="w-14 h-14 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl" style="background:rgba(200,168,75,.1);border:1px solid rgba(200,168,75,.2);">🕐</div>
+        <h3 class="font-serif font-semibold text-lg mb-2" style="color:#F2E8CC;">Hours</h3>
+        <div class="font-body text-sm space-y-1" style="color:#7A6D54;">
+          <div>Mon – Thu: 6AM – 12AM</div>
+          <div class="font-medium" style="color:#C8A84B;">Friday: 6AM – 1AM ★</div>
+          <div>Sat – Sun: 6AM – 1AM</div>
+        </div>
+      </div>
+      <div class="ccard text-center">
+        <div class="w-14 h-14 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl" style="background:rgba(200,168,75,.1);border:1px solid rgba(200,168,75,.2);">📞</div>
+        <h3 class="font-serif font-semibold text-lg mb-2" style="color:#F2E8CC;">Call Us</h3>
+        <p class="font-body text-sm leading-relaxed" style="color:#7A6D54;">
+          <a href="tel:+923001234567" style="color:#C8A84B;">+92 300 123 4567</a><br/>
+          <span class="text-xs mt-1 block">Available during business hours</span>
+        </p>
+      </div>
+    </div>
+    <div class="text-center mt-10 reveal">
+      <a href="tel:+923001234567" class="inline-block font-body font-medium px-10 py-4 rounded-full text-sm tracking-wide transition-all duration-300 hover:-translate-y-1" style="border:1px solid #C8A84B;color:#C8A84B;" onmouseover="this.style.background='#C8A84B';this.style.color='#070707'" onmouseout="this.style.background='transparent';this.style.color='#C8A84B'">
+        📞 Call to Reserve or Order
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer class="py-14 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="relative w-12 h-12 flex items-center justify-center">
+            <div class="absolute w-12 h-12 rounded-full anim-spin" style="border:1px dashed rgba(200,168,75,.3);"></div>
+            <span class="font-arabic text-xl relative z-10 font-bold" style="color:#C8A84B;">DF</span>
+          </div>
+          <div>
+            <div class="font-display text-xl tracking-wide" style="color:#F2E8CC;">Delicious Flavor</div>
+            <div class="font-body text-xs tracking-[.18em] uppercase" style="color:#7A6D54;">Islamabad · Pakistan</div>
+          </div>
+        </div>
+        <p class="font-body text-sm leading-relaxed max-w-xs" style="color:#7A6D54;">Serving authentic Pakistani & Chinese cuisine with warmth, halal integrity, and flavors that feel like home — for over a decade.</p>
+        <div class="mt-5 inline-flex items-center gap-2 rounded-full px-4 py-2" style="background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);">
+          <span class="w-2 h-2 rounded-full" style="background:#4ade80;animation:shimmer 2s infinite;"></span>
+          <span class="font-body text-xs" style="color:#4ade80;">Open Now</span>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-serif font-semibold mb-5" style="color:#F2E8CC;">Quick Links</h4>
+        <ul class="space-y-3 font-body text-sm" style="color:#7A6D54;">
+          <li><a href="#home"         class="hover:text-gold transition-colors" onmouseover="this.style.color='#C8A84B'" onmouseout="this.style.color='#7A6D54'">Home</a></li>
+          <li><a href="#menu"         class="hover:text-gold transition-colors" onmouseover="this.style.color='#C8A84B'" onmouseout="this.style.color='#7A6D54'">Our Menu</a></li>
+          <li><a href="#about"        class="hover:text-gold transition-colors" onmouseover="this.style.color='#C8A84B'" onmouseout="this.style.color='#7A6D54'">About Us</a></li>
+          <li><a href="#testimonials" class="hover:text-gold transition-colors" onmouseover="this.style.color='#C8A84B'" onmouseout="this.style.color='#7A6D54'">Reviews</a></li>
+          <li><a href="#contact"      class="hover:text-gold transition-colors" onmouseover="this.style.color='#C8A84B'" onmouseout="this.style.color='#7A6D54'">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-serif font-semibold mb-5" style="color:#F2E8CC;">Contact</h4>
+        <ul class="space-y-3 font-body text-sm" style="color:#7A6D54;">
+          <li class="flex gap-2"><span style="color:#C8A84B;">📍</span>G-10/1 Main Market, Islamabad</li>
+          <li class="flex gap-2"><span style="color:#C8A84B;">📞</span><a href="tel:+923001234567" onmouseover="this.style.color='#C8A84B'" onmouseout="this.style.color='#7A6D54'">+92 300 123 4567</a></li>
+          <li class="flex gap-2"><span style="color:#C8A84B;">🕐</span>Daily 6:00 AM – 1:00 AM</li>
+          <li class="flex gap-2"><span style="color:#C8A84B;">✅</span>100% Halal Certified</li>
+        </ul>
+      </div>
+    </div>
+    <div class="orna mb-8"><span></span><i>✦</i><span></span></div>
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-xs" style="color:#7A6D54;">
+      <span>© 2025 Delicious Flavor, Islamabad. All rights reserved.</span>
+      <span>Made with <span style="color:#C8A84B;">♥</span> & Spice</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(7,7,7,.96)';
+      nav.style.backdropFilter = 'blur(20px)';
+      nav.style.boxShadow = '0 2px 30px rgba(0,0,0,.6)';
+      nav.style.borderBottom = '1px solid rgba(200,168,75,.12)';
+      nav.style.paddingTop = '12px';
+      nav.style.paddingBottom = '12px';
+    } else {
+      nav.style.background = 'transparent';
+      nav.style.backdropFilter = 'none';
+      nav.style.boxShadow = 'none';
+      nav.style.borderBottom = 'none';
+      nav.style.paddingTop = '20px';
+      nav.style.paddingBottom = '20px';
+    }
+  });
+
+  // Mobile nav
+  const ham = document.getElementById('ham');
+  const mobNav = document.getElementById('mob-nav');
+  let open = false;
+  ham.addEventListener('click', () => {
+    open = !open;
+    mobNav.classList.toggle('open', open);
+    document.getElementById('ic-open').classList.toggle('hidden', open);
+    document.getElementById('ic-close').classList.toggle('hidden', !open);
+  });
+  function closeNav() {
+    open = false;
+    mobNav.classList.remove('open');
+    document.getElementById('ic-open').classList.remove('hidden');
+    document.getElementById('ic-close').classList.add('hidden');
+  }
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => { c.classList.remove('active'); c.style.display = 'none'; });
+      btn.classList.add('active');
+      const el = document.getElementById('tab-' + btn.dataset.tab);
+      el.classList.add('active');
+      el.style.display = 'grid';
+      el.querySelectorAll('.reveal').forEach((r, i) => {
+        r.style.opacity = '0'; r.style.transform = 'translateY(22px)';
+        setTimeout(() => { r.style.opacity = '1'; r.style.transform = 'none'; }, i * 70);
+      });
+    });
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  document.getElementById('tab-breakfast').style.display = 'grid';
+</script>
+</body>
+</html>
